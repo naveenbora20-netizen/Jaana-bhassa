@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Deepulii ❤️</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ff5f6d, #ffc371);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.box {
+    background: white;
+    padding: 28px;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    max-width: 360px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 { color: #e91e63; }
+
+button {
+    padding: 12px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: #e91e63;
+    color: white;
+}
+
+#no {
+    background: #555;
+    color: white;
+    position: absolute;
+}
+
+img {
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 15px;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Forever YES */
+.forever {
+    font-size: 22px;
+    color: #e91e63;
+    font-weight: bold;
+    animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Typing */
+.typing {
+    font-size: 20px;
+    color: #e91e63;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: red;
+    top: -10px;
+    animation: fall 3s linear forwards;
+}
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="meri-banogi-kya.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box" id="questionBox">
+    <h1>💖 Hey Deepulii 💖</h1>
+    <p>
+        Ek chhota sa sawal hai 😌<br><br>
+        Kya tum meri Valentine banogi?<br>
+        Sirf aaj nahi…<br>
+        <b>poori zindagi ke liye</b> 💕
+    </p>
+    <button id="yes" onclick="showLove()">YES 😍</button>
+    <button id="no">NO 🙈</button>
+</div>
+
+<div class="box" id="loveBox" style="display:none;">
+    <h1>❤️ Meri Deepulii ❤️</h1>
+
+    <img src="https://i.postimg.cc/xdpK46Hq/deepulii-jpg.jpg" alt="My Love">
+
+    <div class="forever">💍 FOREVER YES 💍</div>
+
+    <div class="typing" id="typingText"></div>
+
+    <p style="margin-top:15px;">
+        Tum meri zindagi ka wo hissa ho<br>
+        jiske bina sab adhura lagta hai 💕<br><br>
+
+        Tumhari ek muskaan,<br>
+        meri hazaar tension door kar deti hai 😄<br><br>
+
+        Main perfect nahi hoon,<br>
+        par tum mere saath ho —<br>
+        aur bas <b>yehi kaafi hai</b> ❤️<br><br>
+
+        Wada karta hoon Deepulii,<br>
+        har janam tumhara haath pakad ke chalunga 💖
+    </p>
+</div>
+
+<script>
+/* NO button move only */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+});
+
+/* YES click */
+function showLove() {
+    document.getElementById("questionBox").style.display = "none";
+    document.getElementById("loveBox").style.display = "block";
+    fadeInMusic();
+    startHearts();
+    startTyping();
+    confettiBlast();
+    setTimeout(() => {
+        alert("💖 Deepulii ne YES bol diya 😍💍");
+    }, 4000);
+}
+
+/* Music fade-in */
+function fadeInMusic() {
+    const music = document.getElementById("music");
+    music.volume = 0;
+    music.play();
+    let vol = 0;
+    const fade = setInterval(() => {
+        if (vol < 1) {
+            vol += 0.05;
+            music.volume = vol;
+        } else clearInterval(fade);
+    }, 300);
+}
+
+/* Hearts */
+function startHearts() {
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }, 300);
+}
+
+/* Typing */
+const text = "I love you Deepulii ❤️";
+let i = 0;
+function startTyping() {
+    const t = document.getElementById("typingText");
+    const interval = setInterval(() => {
+        t.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(interval);
+    }, 120);
+}
+
+/* Confetti */
+function confettiBlast() {
+    for (let i = 0; i < 80; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
